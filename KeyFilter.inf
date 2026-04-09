@@ -1,0 +1,32 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Keyboard
+ClassGuid={4D36E96B-E325-11CE-BFC1-08002BE10318}
+Provider=%ManufacturerName%
+DriverVer=04/09/2026,1.0.0.0
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64
+
+[Standard.NTamd64]
+%DeviceName%=Install, Root\KeyFilter
+
+[Install]
+CopyFiles=DriverCopyFiles
+
+[DriverCopyFiles]
+KeyFilter.sys
+
+[Install.Services]
+AddService=KeyFilter,,ServiceInstall
+
+[ServiceInstall]
+DisplayName=%DeviceName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\KeyFilter.sys
+
+[Strings]
+ManufacturerName="KeyFilter"
+DeviceName="KeyFilter Keyboard Driver"
